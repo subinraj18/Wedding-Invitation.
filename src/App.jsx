@@ -410,7 +410,8 @@ function App() {
             </a>
           </div>
         </section>
-
+        <WishesForm />
+        <section className="closing section reveal"></section>
         <section className="closing section reveal">
           <p className="arabic dua" lang="ar">
             بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
@@ -424,12 +425,11 @@ function App() {
           <a href="#home" className="text-link">Back to the beginning ↑</a>
           
         </section>
-        <WishesForm />
-        <section className="closing section reveal"></section>
+
       </main>
 
       <footer>
-        Made with love · Subinraj for Biriyani
+        With love, for a moment worth remembering · 
       </footer>
     </div>
   );
