@@ -1,0 +1,205 @@
+.wishes-section {
+  background: var(--star), #efe4d2;
+  border-top: 1px solid var(--gold-soft);
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.wishes-lead {
+  max-width: 500px;
+  margin: 0 auto;
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.wishes-card {
+  max-width: 540px;
+  margin: 38px auto 0;
+  padding: 78px 38px 48px;
+  background: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: 230px 230px 16px 16px / 110px 110px 16px 16px;
+  box-shadow:
+    0 0 0 6px var(--ivory),
+    0 0 0 7px var(--gold-soft),
+    0 16px 44px rgba(112, 67, 68, 0.12);
+}
+.wishes-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+.wishes-hp {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wishes-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wishes-field span {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.wishes-field span {
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.wishes-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.wishes-label-row small {
+  font-size: 13px;
+  color: #937d6b;
+  font-variant-numeric: tabular-nums;
+}
+
+.wishes-field input,
+.wishes-field textarea {
+  width: 100%;
+  padding: 12px 15px;
+  font-family: "Cormorant Garamond", "Amiri", Georgia, serif;
+  font-size: 19px;
+  color: #4a3a30;
+  background: #fffdf9;
+  border: 1px solid var(--gold-soft);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.wishes-field textarea {
+  resize: vertical;
+  min-height: 118px;
+  line-height: 1.6;
+}
+
+.wishes-field input::placeholder,
+.wishes-field textarea::placeholder {
+  color: #a69586;
+}
+
+.wishes-field input:focus,
+.wishes-field textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(177, 139, 80, 0.16);
+}
+
+.wishes-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 2px;
+}
+
+.wishes-chip {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--gold-soft);
+  background: #fffdf9;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.wishes-chip:hover {
+  border-color: var(--gold);
+  color: var(--burgundy);
+}
+
+.wishes-chip.active {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: #fff;
+}
+
+.wishes-error {
+  margin: 0;
+  text-align: center;
+  color: #9e1b32;
+  font-size: 17px;
+}
+
+.wishes-submit {
+  align-self: center;
+  min-width: 210px;
+  margin-top: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.wishes-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* ---------- Success State ---------- */
+.wishes-success {
+  padding: 20px 10px 10px;
+  text-align: center;
+}
+
+.wishes-dua {
+  margin: 0 0 10px;
+  font-size: 28px;
+  color: var(--gold);
+}
+
+.wishes-success h3 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--burgundy);
+}
+
+.wishes-success p:not(.arabic) {
+  margin: 0 auto 24px;
+  max-width: 360px;
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.wishes-again-btn {
+  padding: 10px 22px;
+  background: transparent;
+  color: var(--burgundy);
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.wishes-again-btn:hover {
+  background: var(--champagne);
+}
+
+@media (max-width: 600px) {
+.wishes-card {
+  padding: 62px 18px 36px;
+  border-radius: 150px 150px 14px 14px / 85px 85px 14px 14px;
+}
+  .wishes-submit {
+    width: 100%;
+  }
+}

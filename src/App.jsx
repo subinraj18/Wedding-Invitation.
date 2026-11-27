@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import EnvelopeSplash from "./EnvelopeSplash";
 import "./App.css";
+import WishesForm from "./WishesForm";
 
 const bride = "Swaliha Sulfi";
 const groom = "Asif Ali";
@@ -421,7 +422,10 @@ function App() {
           <p className="small-script">Best compliments from</p>
           <p className="compliments">Friends &amp; Families</p>
           <a href="#home" className="text-link">Back to the beginning ↑</a>
+          
         </section>
+        <WishesForm />
+        <section className="closing section reveal"></section>
       </main>
 
       <footer>
