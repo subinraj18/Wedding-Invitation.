@@ -1,0 +1,252 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600&display=swap");
+
+.env-splash {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 100;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  background: transparent;
+  transition: opacity 0.65s ease 0.9s;
+}
+
+.env-splash.env-opening {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.env-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.env-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Layer stacking & smooth unfolding choreography ---------- */
+.env-side-left,
+.env-side-right {
+  z-index: 1;
+  transition:
+    transform 1.05s cubic-bezier(0.65, 0, 0.25, 1) 0.24s,
+    opacity 0.8s ease 0.34s;
+}
+
+.env-bottom-flap {
+  z-index: 2;
+  transition:
+    transform 1.18s cubic-bezier(0.62, 0.02, 0.22, 1) 0.16s,
+    opacity 0.72s ease 0.56s;
+}
+
+.env-top-flap {
+  z-index: 3;
+  transition:
+    transform 1.18s cubic-bezier(0.62, 0.02, 0.22, 1) 0.16s,
+    opacity 0.72s ease 0.56s;
+}
+
+.env-opening .env-top-flap {
+  transform: translate3d(0, -108%, 0);
+  opacity: 0;
+}
+
+.env-opening .env-bottom-flap {
+  transform: translate3d(0, 108%, 0);
+  opacity: 0;
+}
+
+.env-opening .env-side-left {
+  transform: translate3d(-22%, 0, 0);
+  opacity: 0;
+}
+
+.env-opening .env-side-right {
+  transform: translate3d(22%, 0, 0);
+  opacity: 0;
+}
+
+/* ---------- Realistic Burgundy Wax Seal ---------- */
+.env-seal-wrap {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity;
+  transition:
+    transform 0.46s cubic-bezier(0.36, 0, 0.64, -0.25) 0s,
+    opacity 0.34s ease 0.08s;
+}
+
+/* Multi-layered directional shadow cast from upper-left studio lighting */
+.env-seal-svg {
+  display: block;
+  filter:
+    drop-shadow(6px 14px 16px rgba(42, 12, 16, 0.34))
+    drop-shadow(1px 3px 4px rgba(32, 6, 10, 0.36));
+  transition: transform 0.32s ease, filter 0.32s ease;
+}
+
+.env-splash:not(.env-opening):hover .env-seal-svg {
+  transform: scale(1.035);
+  filter:
+    drop-shadow(8px 18px 20px rgba(42, 12, 16, 0.38))
+    drop-shadow(2px 4px 5px rgba(32, 6, 10, 0.36));
+}
+
+.env-splash:not(.env-opening):active .env-seal-svg {
+  transform: scale(0.975);
+}
+
+/* Warm champagne shimmer bloom when the seal breaks */
+.env-seal-halo {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 212, 158, 0.52) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: transform 0.48s ease, opacity 0.42s ease;
+}
+
+.env-opening .env-seal-wrap {
+  transform: translate(-50%, -50%) scale(1.22) rotate(-6deg);
+  opacity: 0;
+}
+
+.env-opening .env-seal-halo {
+  opacity: 1;
+  transform: scale(1.75);
+}
+
+/* ---------- Editorial Typography on Lower Flap ---------- */
+.env-lower-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.6dvh, 28px);
+  padding: 0 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.env-date {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(20px, 3vw, 29px);
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  color: #6b1f2e;
+  text-shadow: 0 1px 0 rgba(255, 252, 245, 0.8);
+}
+
+.env-portrait .env-date {
+  font-size: clamp(21px, 5.4vw, 27px);
+}
+
+.env-tap-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 22px;
+  color: #b5955a;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 250, 236, 0.82) 0%,
+    transparent 72%
+  );
+  animation: env-pulse 2.6s ease-in-out infinite;
+}
+
+.env-tap-text {
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(11px, 1.3vw, 13.5px);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #b39256;
+  padding-inline-start: 0.34em;
+}
+
+.env-portrait .env-tap-text {
+  font-size: clamp(11.5px, 3vw, 13.5px);
+}
+
+.env-tap-orn {
+  display: block;
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+.env-tap-orn.env-flip {
+  transform: scaleX(-1);
+}
+
+.env-tap-line {
+  width: clamp(24px, 4.2vw, 48px);
+  height: 1px;
+  display: block;
+}
+
+.env-tap-line-l {
+  background: linear-gradient(90deg, transparent, #c4a468);
+}
+
+.env-tap-line-r {
+  background: linear-gradient(270deg, transparent, #c4a468);
+}
+
+@keyframes env-pulse {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+}
+
+/* ---------- Reduced Motion Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .env-splash,
+  .env-top-flap,
+  .env-bottom-flap,
+  .env-side-left,
+  .env-side-right,
+  .env-seal-wrap {
+    transition-duration: 0.3s !important;
+    transition-delay: 0s !important;
+  }
+
+  .env-opening .env-top-flap,
+  .env-opening .env-bottom-flap,
+  .env-opening .env-side-left,
+  .env-opening .env-side-right {
+    transform: none;
+  }
+
+  .env-tap-row {
+    animation: none;
+  }
+}

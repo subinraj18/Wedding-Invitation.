@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import EnvelopeSplash from "./EnvelopeSplash";
 import "./App.css";
 
 const bride = "Swaliha Sulfi";
@@ -18,6 +19,10 @@ const venueAddress = [
 ];
 const mapLink =
   "https://www.google.com/maps/search/?api=1&query=Lalas+Convention+Centre+Kollam";
+
+// Background music (file lives in public/audio/wedding.mp3)
+const musicSrc = "/audio/wedding.mp3";
+const musicVolume = 0.7; // 0 to 1
 
 function getTimeLeft() {
   const difference = weddingDate.getTime() - Date.now();
@@ -119,129 +124,73 @@ function Countdown() {
   );
 }
 
-const sprigPoints = [
-  [0, 0], [5, -14], [9, -28], [10, -42], [8, -56],
-];
-
-function Sprig() {
-  return (
-    <g fill="url(#goldG)" stroke="none">
-      <path
-        d="M0 0 C6 -16 12 -36 7 -66"
-        fill="none"
-        stroke="url(#goldG)"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      {sprigPoints.map(([x, y], i) => (
-        <g key={i}>
-          <ellipse cx={x - 6} cy={y - 5} rx="3" ry="8" transform={`rotate(-48 ${x - 6} ${y - 5})`} opacity="0.9" />
-          <ellipse cx={x + 6} cy={y - 8} rx="3" ry="8" transform={`rotate(48 ${x + 6} ${y - 8})`} opacity="0.75" />
-        </g>
-      ))}
-      <ellipse cx="7" cy="-72" rx="3" ry="8" />
-    </g>
-  );
-}
-
-function Monogram() {
-  const arch = "M26 276 V132 C26 84 84 56 120 18 C156 56 214 84 214 132 V276 Z";
-  const arch2 = "M36 266 V132 C36 90 88 64 120 32 C152 64 204 90 204 132 V266 Z";
-  const pearls = "M47 256 V134 C47 98 92 74 120 50 C148 74 193 98 193 134 V256";
-
-  return (
-    <svg className="monogram-svg" viewBox="0 0 240 300" aria-hidden="true">
-      <defs>
-        <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#e3cf9f" />
-          <stop offset="0.5" stopColor="#b18b50" />
-          <stop offset="1" stopColor="#8a642c" />
-        </linearGradient>
-        <radialGradient id="glowG" cx="50%" cy="50%" r="55%">
-          <stop offset="0" stopColor="#fffdf7" />
-          <stop offset="1" stopColor="#f1e7d4" />
-        </radialGradient>
-      </defs>
-
-      <path d={arch} fill="url(#glowG)" />
-      <path className="draw" pathLength="1" d={arch} fill="none" stroke="url(#goldG)" strokeWidth="2.2" />
-      <path className="draw d2" pathLength="1" d={arch2} fill="none" stroke="url(#goldG)" strokeWidth="0.8" />
-      <path className="fade f1" d={pearls} fill="none" stroke="url(#goldG)" strokeWidth="2" strokeLinecap="round" strokeDasharray="0.1 6" />
-
-      <g className="fade f1" fill="none" stroke="#b18b50" strokeOpacity="0.4" strokeWidth="0.8">
-        <rect x="72" y="102" width="96" height="96" />
-        <rect x="72" y="102" width="96" height="96" transform="rotate(45 120 150)" />
-        <circle cx="120" cy="150" r="52" strokeOpacity="0.3" />
-        <circle cx="120" cy="150" r="64" strokeOpacity="0.18" />
-      </g>
-
-      <g className="fade f1" fill="url(#goldG)">
-        <path d="M120 2 L125 10 L120 18 L115 10 Z" />
-        <circle cx="120" cy="26" r="1.6" />
-      </g>
-
-      <g className="fade f2" textAnchor="middle" fontFamily="'Pinyon Script', cursive">
-        <text className="m-bride" x="92" y="178" fontSize="96">S</text>
-        <text className="m-groom" x="150" y="186" fontSize="96">A</text>
-        <text className="m-amp" x="121" y="152" fontSize="30">&amp;</text>
-      </g>
-
-      <g className="fade f3">
-        <path d="M80 222 H110 M130 222 H160" stroke="url(#goldG)" strokeWidth="1" />
-        <text x="120" y="226" textAnchor="middle" fontSize="12" fill="#b18b50">♥</text>
-      </g>
-
-      <g className="fade f3">
-        <g transform="translate(62 258) rotate(-6)"><Sprig /></g>
-        <g transform="translate(178 258) rotate(6) scale(-1 1)"><Sprig /></g>
-      </g>
-    </svg>
-  );
-}
-
-function Splash({ opened, onOpen, dateShort }) {
-  return (
-    <div
-      className={`splash${opened ? " dissolve" : ""}`}
-      role="button"
-      tabIndex={opened ? -1 : 0}
-      aria-label="Tap to open the invitation"
-      onClick={onOpen}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onOpen();
-        }
-      }}
-    >
-      <div className="splash-inner">
-        <Monogram />
-        <p className="splash-names">
-          <span className="name-bride">{bride}</span>
-          <span className="splash-and">&amp;</span>
-          <span className="name-groom">{groom}</span>
-        </p>
-        <Ornament heart />
-        <p className="splash-date">{dateShort}</p>
-        <p className="splash-hint">Tap to open</p>
-      </div>
-    </div>
-  );
-}
-
 function App() {
   const [opened, setOpened] = useState(false);
   const [gone, setGone] = useState(false);
+  const [muted, setMuted] = useState(false);
 
-const openInvitation = () => {
+  const audioRef = useRef(null);
+  const fadeRef = useRef(null);
+
+  // Must be called directly from the tap handler, otherwise phones block playback
+  const startMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0;
+    audio
+      .play()
+      .then(() => {
+        window.clearInterval(fadeRef.current);
+        fadeRef.current = window.setInterval(() => {
+          audio.volume = Math.min(audio.volume + 0.05, musicVolume);
+          if (audio.volume >= musicVolume) window.clearInterval(fadeRef.current);
+        }, 120);
+      })
+      .catch(() => {});
+  };
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.muted = !audio.muted;
+    setMuted(audio.muted);
+  };
+
+  const openInvitation = () => {
     if (opened) return;
     setOpened(true);
-    
+    startMusic();
+
     // Force the page to start at the top
     window.scrollTo(0, 0);
-    
+
     window.setTimeout(() => setGone(true), 1600);
   };
+
+  // Pause the music when the tab/app is hidden, resume when it comes back
+  useEffect(() => {
+    if (!opened) return undefined;
+
+    const onVisibility = () => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      if (document.hidden) audio.pause();
+      else audio.play().catch(() => {});
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [opened]);
+
+  // Stop the fade timer and the audio if the app unmounts
+  useEffect(() => {
+    const audio = audioRef.current;
+    return () => {
+      window.clearInterval(fadeRef.current);
+      if (audio) audio.pause();
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = gone ? "" : "hidden";
@@ -285,17 +234,58 @@ const openInvitation = () => {
     weekday: "long",
     timeZone: "Asia/Kolkata",
   });
-
   const dateShort = weddingDate
-    .toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Asia/Kolkata" })
+    .toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      timeZone: "Asia/Kolkata",
+    })
     .replaceAll("/", " – ");
 
   return (
     <div className={`page${opened ? " opened" : ""}`}>
+      <audio ref={audioRef} src={musicSrc} loop preload="auto" />
+
       {!gone && (
-        <Splash opened={opened} onOpen={openInvitation} dateShort={dateShort} />
+        <EnvelopeSplash
+          opened={opened}
+          onOpen={openInvitation}
+          dateShort={dateShort}
+        />
       )}
       <Petals />
+
+      {opened && (
+        <button
+          type="button"
+          className="music-toggle"
+          onClick={toggleMusic}
+          aria-label={muted ? "Unmute music" : "Mute music"}
+          aria-pressed={muted}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+            {muted ? (
+              <path
+                d="M16 9l5 6M21 9l-5 6"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                fill="none"
+              />
+            ) : (
+              <path
+                d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                fill="none"
+              />
+            )}
+          </svg>
+        </button>
+      )}
 
       <header className="hero" id="home">
         <nav className="nav">
@@ -309,7 +299,7 @@ const openInvitation = () => {
               بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
             </p>
             <p className="arabic ayah" lang="ar">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
-            <p className="eyebrow">And we created you in pairs · (Quran 78:8) </p>
+            <p className="eyebrow">And we created you in pairs · (Quran 78:8)</p>
 
             <Ornament />
 
@@ -317,10 +307,8 @@ const openInvitation = () => {
             <p className="small-script">We joyfully invite you to the wedding of</p>
 
             <h1>
-             
               <span className="name-bride">{bride}</span>
               <span className="ampersand">&amp;</span>
-              
               <span className="name-groom">{groom}</span>
             </h1>
 
