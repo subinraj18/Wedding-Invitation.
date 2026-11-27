@@ -98,7 +98,7 @@ export default function WishesForm() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g., Ahilu & Family"
+                placeholder="e.g., Evaniya & Family"
                 maxLength={80}
                 required
               />
