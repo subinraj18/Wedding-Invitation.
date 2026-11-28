@@ -171,7 +171,7 @@ function App() {
     // Force the page to start at the top
     window.scrollTo(0, 0);
 
-    window.setTimeout(() => setGone(true), 1600);
+    window.setTimeout(() => setGone(true), 3300);
   };
 
   // Pause the music when the tab/app is hidden, resume when it comes back

@@ -205,6 +205,46 @@ function TapOrnament({ flip = false }) {
   );
 }
 
+/* Mirror-symmetric scalloped wax outline: identical left/right and top/bottom */
+function buildWaxOutline(cx, cy, R) {
+  const N = 160;
+  const pts = Array.from({ length: N }, (_, i) => {
+    const t = (i / N) * Math.PI * 2;
+    const wob =
+      1 + 0.016 * Math.cos(4 * t) + 0.013 * Math.cos(12 * t) + 0.011 * Math.cos(24 * t);
+    return [cx + Math.cos(t) * R * wob, cy + Math.sin(t) * R * wob];
+  });
+  const f = (n) => n.toFixed(2);
+  let d = `M ${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < N; i++) {
+    const p0 = pts[(i - 1 + N) % N];
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % N];
+    const p3 = pts[(i + 2) % N];
+    d += ` C ${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)}, ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)}, ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return `${d} Z`;
+}
+
+const WAX_PATH = buildWaxOutline(120, 120, 104);
+const MONO_FONT = "'Cinzel Decorative', 'Cinzel', Georgia, serif";
+
+/* Left laurel branch (the right one is its mirror). Angles are screen degrees, 90 = straight down */
+const polar = (deg, r) => [
+  120 + Math.cos((deg * Math.PI) / 180) * r,
+  120 + Math.sin((deg * Math.PI) / 180) * r,
+];
+const LAUREL_STEM = (() => {
+  const [x1, y1] = polar(125, 51);
+  const [x2, y2] = polar(236, 51);
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A 51 51 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+})();
+const LAUREL_LEAVES = Array.from({ length: 8 }, (_, k) => {
+  const deg = 125 + k * 15;
+  const [x, y] = polar(deg, 51 + (k % 2 ? 2.2 : -2.2));
+  return { x, y, rot: deg + (k % 2 ? 34 : -34) };
+});
+
 /* Realistic Multi-Layered Melted Burgundy Wax Seal with Embossed Antique-Gold S & A */
 function WaxSeal({ size }) {
   return (
@@ -293,21 +333,7 @@ function WaxSeal({ size }) {
 
         {/* Organic micro-texture clipped to the wax silhouette */}
         <clipPath id="ws-puddle-clip">
-          <path
-            d="M 120 12
-               C 143 11, 158 22, 176 31
-               C 196 41, 211 57, 215 79
-               C 219 98, 230 112, 227 132
-               C 224 152, 210 165, 203 183
-               C 195 202, 179 214, 159 218
-               C 140 222, 127 230, 108 227
-               C 88 224, 75 211, 56 204
-               C 36 196, 23 180, 20 158
-               C 17 139, 9 125, 13 105
-               C 17 86, 31 73, 37 54
-               C 44 34, 60 23, 81 20
-               C 98 17, 106 12, 120 12 Z"
-          />
+          <path d={WAX_PATH} />
         </clipPath>
       </defs>
 
@@ -369,25 +395,7 @@ function WaxSeal({ size }) {
       </g>
 
       {/* Crisp dark organic outer edge definition */}
-      <path
-        d="M 120 12
-           C 143 11, 158 22, 176 31
-           C 196 41, 211 57, 215 79
-           C 219 98, 230 112, 227 132
-           C 224 152, 210 165, 203 183
-           C 195 202, 179 214, 159 218
-           C 140 222, 127 230, 108 227
-           C 88 224, 75 211, 56 204
-           C 36 196, 23 180, 20 158
-           C 17 139, 9 125, 13 105
-           C 17 86, 31 73, 37 54
-           C 44 34, 60 23, 81 20
-           C 98 17, 106 12, 120 12 Z"
-        fill="none"
-        stroke="#240308"
-        strokeOpacity="0.7"
-        strokeWidth="1.2"
-      />
+      <path d={WAX_PATH} fill="none" stroke="#240308" strokeOpacity="0.7" strokeWidth="1.2" />
 
       {/* 2. Thick Raised Circular Stamp Collar (3D Bezel) */}
       <circle
@@ -439,116 +447,101 @@ function WaxSeal({ size }) {
         strokeWidth="3.4"
       />
 
-      {/* 4. Embossed Antique Champagne-Gold Border Rings & Botanical Engraving */}
+      {/* 4. Embossed antique champagne-gold engraving (mirror-symmetric left/right and top/bottom) */}
       <g filter="url(#ws-emboss)">
-        {/* Gold rings live in <SealRing /> so they can rotate on the GPU */}
+        {/* Gold rings + pearl border live in <SealRing /> so they can rotate on the GPU */}
 
-        {/* Delicate symmetrical filigree framing top, bottom, and sides */}
+        {/* Beaded stitch line along the raised collar */}
+        <circle
+          cx="120"
+          cy="120"
+          r="80"
+          fill="none"
+          stroke="url(#ws-gold)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeDasharray={`0.01 ${(2 * Math.PI * 80) / 72}`}
+          opacity="0.85"
+        />
+
         <g
           fill="none"
           stroke="url(#ws-gold)"
-          strokeWidth="1.15"
+          strokeWidth="1.1"
           strokeLinecap="round"
-          opacity="0.92"
+          strokeLinejoin="round"
         >
-          {/* Top symmetrical crown scrollwork */}
-          <path d="M 94 75 C 103 67, 113 68, 120 73 C 127 68, 137 67, 146 75" />
-          <path d="M 105 68 C 112 62, 128 62, 135 68" strokeWidth="0.9" />
-          <path
-            d="M 120 62 C 118 66, 118 70, 120 72 C 122 70, 122 66, 120 62 Z"
-            fill="url(#ws-gold)"
-            fillOpacity="0.65"
-            strokeWidth="0.6"
-          />
+          {/* Laurel wreath: left branch, then its exact mirror on the right */}
+          {[false, true].map((mirror) => (
+            <g key={mirror ? "r" : "l"} transform={mirror ? "translate(240 0) scale(-1 1)" : undefined}>
+              <path d={LAUREL_STEM} strokeWidth="0.9" />
+              {LAUREL_LEAVES.map((l, i) => (
+                <ellipse
+                  key={i}
+                  cx={l.x}
+                  cy={l.y}
+                  rx="1.9"
+                  ry="5.4"
+                  transform={`rotate(${l.rot} ${l.x} ${l.y})`}
+                  fill="url(#ws-gold)"
+                  fillOpacity="0.92"
+                  strokeWidth="0.4"
+                />
+              ))}
+              <circle cx="94.5" cy="75.8" r="1.7" fill="url(#ws-gold)" stroke="none" />
+              <circle cx="96.1" cy="165" r="1.5" fill="url(#ws-gold)" stroke="none" />
+            </g>
+          ))}
 
-          {/* Bottom symmetrical floral flourish */}
-          <path d="M 92 165 C 102 173, 113 172, 120 166 C 127 172, 138 173, 148 165" />
-          <path d="M 104 172 C 112 178, 128 178, 136 172" strokeWidth="0.9" />
-          <path
-            d="M 120 178 C 118 174, 118 170, 120 168 C 122 170, 122 174, 120 178 Z"
-            fill="url(#ws-gold)"
-            fillOpacity="0.65"
-            strokeWidth="0.6"
-          />
-
-          {/* Subtle side curls that frame S and A cleanly without touching them */}
-          <path d="M 67 104 C 62 113, 62 127, 67 136" strokeWidth="1" />
-          <path d="M 173 104 C 178 113, 178 127, 173 136" strokeWidth="1" />
+          {/* Crown fleur above the monogram, and its mirror below */}
+          {[
+            "translate(120 97) scale(0.9)",
+            "translate(120 144) scale(0.9 -0.9)",
+          ].map((t) => (
+            <g key={t} transform={t}>
+              <path
+                d="M 0 0 C -5 -7 -4 -14 0 -20 C 4 -14 5 -7 0 0 Z"
+                fill="url(#ws-gold)"
+                fillOpacity="0.88"
+                strokeWidth="0.5"
+              />
+              {[-1, 1].map((s) => (
+                <g key={s} transform={`scale(${s} 1)`}>
+                  <path
+                    d="M -1.5 -1 C -9 -3 -13 -9 -11 -15 C -6 -12 -3 -7 -1.5 -1 Z"
+                    fill="url(#ws-gold)"
+                    fillOpacity="0.62"
+                    strokeWidth="0.5"
+                  />
+                  <path d="M -4 1 C -12 4 -19 2 -23 -4 C -26 -9 -22 -12 -19 -10 C -17 -8 -19 -6 -21 -7" />
+                  <circle cx="-23.5" cy="-4.5" r="0.9" fill="url(#ws-gold)" stroke="none" />
+                </g>
+              ))}
+              <circle cx="0" cy="-23.5" r="1.4" fill="url(#ws-gold)" stroke="none" />
+              <path d="M -17 4 C -6 5.3 6 5.3 17 4" strokeWidth="0.9" />
+              <path d="M 0 2 L 2.6 4 L 0 6 L -2.6 4 Z" fill="url(#ws-gold)" strokeWidth="0.4" />
+            </g>
+          ))}
         </g>
 
-        {/* Fine gold engraving dots */}
-        <g fill="url(#ws-gold)">
-          <circle cx="84" cy="83" r="1.35" />
-          <circle cx="156" cy="83" r="1.35" />
-          <circle cx="84" cy="157" r="1.35" />
-          <circle cx="156" cy="157" r="1.35" />
-          <circle cx="63" cy="120" r="1.4" />
-          <circle cx="177" cy="120" r="1.4" />
-        </g>
-
-        {/* 5. Crisp, Readable, Regal Embossed Monogram: S & A */}
+        {/* 5. Embossed monogram: S & A */}
         <g textAnchor="middle">
-          {/* Upper-left metallic highlight offset (creates stamped gold bevel) */}
-          <g transform="translate(-0.55 -0.6)" fill="url(#ws-gold-hi)">
-            <text
-              x="90"
-              y="138"
-              fontFamily="'Cinzel Decorative', 'Cinzel', Georgia, serif"
-              fontSize="56"
-              fontWeight="700"
-            >
-              S
-            </text>
-            <text
-              x="151"
-              y="138"
-              fontFamily="'Cinzel Decorative', 'Cinzel', Georgia, serif"
-              fontSize="56"
-              fontWeight="700"
-            >
-              A
-            </text>
+          <g transform="translate(-0.5 -0.55)" fill="url(#ws-gold-hi)">
+            <text x="95" y="136" fontFamily={MONO_FONT} fontSize="44" fontWeight="700">S</text>
+            <text x="145" y="136" fontFamily={MONO_FONT} fontSize="44" fontWeight="700">A</text>
           </g>
-
-          {/* Primary antique champagne-gold S and A */}
-          <text
-            x="90"
-            y="138"
-            fontFamily="'Cinzel Decorative', 'Cinzel', Georgia, serif"
-            fontSize="56"
-            fontWeight="700"
-            fill="url(#ws-gold)"
-            stroke="#3a0710"
-            strokeWidth="0.8"
-            paintOrder="stroke"
-          >
-            S
-          </text>
-          <text
-            x="151"
-            y="138"
-            fontFamily="'Cinzel Decorative', 'Cinzel', Georgia, serif"
-            fontSize="56"
-            fontWeight="700"
-            fill="url(#ws-gold)"
-            stroke="#3a0710"
-            strokeWidth="0.8"
-            paintOrder="stroke"
-          >
-            A
-          </text>
-
-          {/* Graceful italic & cleanly centered between S and A */}
+          <text x="95" y="136" fontFamily={MONO_FONT} fontSize="44" fontWeight="700" fill="url(#ws-gold)" stroke="#3a0710" strokeWidth="0.7" paintOrder="stroke">S</text>
+          <text x="145" y="136" fontFamily={MONO_FONT} fontSize="44" fontWeight="700" fill="url(#ws-gold)" stroke="#3a0710" strokeWidth="0.7" paintOrder="stroke">A</text>
           <text
             x="120"
-            y="131"
+            y="129"
             fontFamily="'Cormorant Garamond', Georgia, serif"
-            fontSize="31"
+            fontSize="24"
             fontStyle="italic"
             fontWeight="600"
             fill="url(#ws-gold)"
             stroke="#3b0710"
-            strokeWidth="2.6"
+            strokeWidth="2.2"
             paintOrder="stroke"
           >
             &amp;
@@ -583,6 +576,14 @@ function SealRing({ size }) {
         <circle cx="120" cy="120" r="66.7" stroke="#2a050c" strokeOpacity="0.55" strokeWidth="3.2" />
         <circle cx="120" cy="120" r="66" stroke="url(#wr-gold)" strokeWidth="1.8" />
         <circle cx="120" cy="120" r="57.8" stroke="url(#wr-gold)" strokeWidth="0.8" strokeOpacity="0.8" />
+      </g>
+      <g fill="url(#wr-gold)">
+        {Array.from({ length: 56 }, (_, i) => {
+          const a = (i / 56) * Math.PI * 2;
+          return (
+            <circle key={i} cx={120 + Math.cos(a) * 70.4} cy={120 + Math.sin(a) * 70.4} r="0.95" />
+          );
+        })}
       </g>
       {steps.map((a) => (
         <g key={a} transform={`rotate(${a} 120 120)`}>
