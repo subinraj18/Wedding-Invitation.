@@ -440,7 +440,11 @@ function App() {
             بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
           </p>
           <p className="small-script">With love,</p>
-          <h2>{bride} &amp; {groom}</h2>
+<h2 className="couple-names">
+  <span>{bride}</span>
+  <span className="ampersand">&amp;</span>
+  <span>{groom}</span>
+</h2>
           <p>We can’t wait to celebrate with you.</p>
           <Ornament heart />
           <p className="small-script">Best compliments from</p>
