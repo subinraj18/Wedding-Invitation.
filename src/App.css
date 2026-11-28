@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap");
 
 :root {
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -551,4 +551,304 @@ footer {
   color: #641a2a;
   box-shadow: 0 4px 14px rgba(60, 30, 20, 0.2);
   cursor: pointer;
+}
+
+/* =====================================================
+   RICHNESS LAYER  -  deep wine + antique gold
+   (same palette as the wishes app)
+   ===================================================== */
+:root {
+  --wine: #3d0c1b;
+  --wine-2: #5e1429;
+  --gold-bright: #e6c887;
+  --foil: linear-gradient(100deg, #b8914f 0%, #f3dca0 28%, #c9a15e 50%, #f6e2ae 74%, #b8914f 100%);
+  --star-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23e6c887' stroke-opacity='.11'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/svg%3E");
+}
+
+body { background: var(--star), var(--ivory); }
+
+/* dark sections share one look */
+.hero,
+.countdown-section,
+.details,
+.closing {
+  --gold: #e6c887;
+  --gold-soft: #9c7f4c;
+  --ink: #d9c7a6;
+  position: relative;
+  color: #f6e8cc;
+}
+
+.countdown-section,
+.details,
+.closing {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(122, 31, 53, 0.75) 0, transparent 62%),
+    var(--star-dark),
+    var(--wine);
+}
+
+.countdown-section::before,
+.details::before,
+.closing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+/* ---------- type ---------- */
+.eyebrow,
+.role,
+.date-line,
+.compliments {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.eyebrow { font-size: 11.5px; letter-spacing: 4px; font-weight: 500; }
+.small-script { font-size: 30px; }
+
+.section { position: relative; }
+
+.section h2 {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(44px, 8vw, 72px);
+  line-height: 1.15;
+  color: var(--burgundy);
+  text-align: center;
+  margin: 8px auto 18px;
+}
+
+.countdown-section h2,
+.details h2,
+.closing h2 {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.02em 0.2em 0.1em;
+  color: transparent;
+  background: var(--foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.primary-button {
+  background: linear-gradient(180deg, #8a2640, #561425);
+  border: 1px solid #b8914f;
+  color: #fbeed0;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(122, 31, 53, 0.28);
+}
+
+.primary-button:hover {
+  background: linear-gradient(180deg, #9b2c48, #651830);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(122, 31, 53, 0.92) 0, transparent 62%),
+    var(--star-dark),
+    var(--wine);
+  border-bottom: 3px solid var(--gold-bright);
+}
+
+.hero .brand,
+.hero .bismillah { color: var(--gold-bright); }
+.hero .brand { font-size: 30px; }
+.hero .nav-link { color: #d9c7a6; font-family: "Cinzel", Georgia, serif; font-size: 11.5px; }
+
+.arch {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01) 70%);
+  backdrop-filter: none;
+  border: 1px solid var(--gold-bright);
+  box-shadow:
+    0 0 0 7px rgba(61, 12, 27, 0.92),
+    0 0 0 8px rgba(230, 200, 135, 0.55),
+    0 30px 70px rgba(0, 0, 0, 0.35);
+}
+
+.hero .ayah { color: #f6e8cc; }
+.hero .small-script { color: var(--gold-bright); }
+
+h1 {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.1;
+  font-size: clamp(50px, 13vw, 88px);
+  margin: 10px 0 4px;
+}
+
+.name-bride,
+.name-groom {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.04em 0.25em 0.14em;
+  color: transparent;
+  background: var(--foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.ampersand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 28px; }
+h1 .ampersand { font-size: 28px; margin: 0; }
+
+.hero-date {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 5px;
+  color: #f1dfb4;
+}
+
+.hero-subtitle { color: #d9c7a6; font-style: italic; }
+
+.hero .primary-button {
+  background: var(--foil);
+  color: #3d0c1b;
+  border-color: #f3dca0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+.hero .primary-button:hover { filter: brightness(1.06); }
+
+/* ---------- intro ---------- */
+.intro {
+  max-width: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(184, 145, 79, 0.16), transparent 60%),
+    var(--star),
+    var(--ivory);
+}
+.intro > * { max-width: 760px; margin-inline: auto; text-align: center; }
+
+.dua {
+  padding: 26px 10px;
+  border-block: 1px solid var(--gold-soft);
+}
+
+.closing .dua { border-color: rgba(230, 200, 135, 0.35); color: #f6e8cc; }
+
+/* ---------- countdown ---------- */
+.countdown-section .date-line {
+  color: #ecd9ae;
+  font-size: 14px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.time-unit {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(230, 200, 135, 0.55);
+  border-radius: 60px 60px 8px 8px;
+  box-shadow:
+    inset 0 0 0 4px rgba(61, 12, 27, 0.9),
+    inset 0 0 0 5px rgba(230, 200, 135, 0.28);
+}
+
+.time-unit span { color: #fff6df; font-size: 44px; }
+.time-unit small { color: #cdb98f; font-family: "Cinzel", Georgia, serif; font-size: 10px; }
+.time-unit em { color: var(--gold-bright); }
+.countdown-message { color: var(--gold-bright); }
+
+/* ---------- gallery ---------- */
+.photo img {
+  border: 8px solid #fffdf8;
+  outline: none;
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 0 0 7px var(--ivory),
+    0 0 0 8px var(--gold-soft),
+    0 18px 40px rgba(61, 12, 27, 0.22);
+}
+
+.photo figcaption {
+  font-family: "Pinyon Script", cursive;
+  font-style: normal;
+  font-size: 28px;
+  color: var(--burgundy);
+}
+
+/* ---------- details (dark section, ivory card) ---------- */
+.detail-card {
+  --ink: #6f5d50;
+  --gold: #b18b50;
+  --gold-soft: #d9c39a;
+  color: #4a3a30;
+  background: linear-gradient(180deg, #fffdf8, #f6ead8);
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 0 0 6px var(--wine),
+    0 0 0 7px var(--gold-bright),
+    0 0 0 13px rgba(230, 200, 135, 0.14),
+    0 30px 70px rgba(0, 0, 0, 0.4);
+}
+
+.detail-card .role { color: var(--ink); }
+.detail-card h3 { color: var(--burgundy); font-size: 30px; font-weight: 600; }
+
+/* ---------- closing ---------- */
+.closing .small-script { color: var(--gold-bright); }
+.closing > p:not(.small-script):not(.arabic) { color: #d9c7a6; }
+.closing .compliments { color: #ecd9ae !important; }
+.closing .text-link { color: var(--gold-bright); font-family: "Cinzel", Georgia, serif; font-size: 12px; }
+
+footer {
+  background: var(--wine);
+  color: #cdb98f;
+  border-top: 3px solid var(--gold-bright);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* ---------- hero entrance: rises from the bottom, one by one ---------- */
+.page:not(.opened) .hero-content { opacity: 1; }
+.opened .hero-content { animation: none; }
+
+.page:not(.opened) .hero .rise { opacity: 0; }
+
+.opened .hero .rise {
+  animation: rise-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(0.5s + var(--i, 0) * 0.12s);
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 40px, 0); }
+}
+
+/* ---------- scroll reveal: block by block ---------- */
+.reveal { opacity: 1; transform: none; transition: none; }
+
+.rv {
+  opacity: 0;
+  transform: translate3d(0, 38px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rv.rv-in { opacity: 1; transform: none; }
+
+/* smoother scrolling: no heavy blur layers */
+.petal-layer { contain: strict; }
+
+@media (max-width: 600px) {
+  .hero .brand { font-size: 24px; }
+  .section h2 { font-size: clamp(40px, 11vw, 56px); }
+  .time-unit span { font-size: 34px; }
+  .detail-card h3 { font-size: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .rise { opacity: 1 !important; animation: none !important; }
+  .rv { opacity: 1; transform: none; transition: none; }
 }

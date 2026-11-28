@@ -8,11 +8,17 @@ function useViewport() {
   }));
 
   useEffect(() => {
-    const onResize = () =>
-      setSize({ w: window.innerWidth, h: window.innerHeight });
+    let raf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() =>
+        setSize({ w: window.innerWidth, h: window.innerHeight })
+      );
+    };
     window.addEventListener("resize", onResize);
     window.addEventListener("orientationchange", onResize);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("orientationchange", onResize);
     };
@@ -435,37 +441,7 @@ function WaxSeal({ size }) {
 
       {/* 4. Embossed Antique Champagne-Gold Border Rings & Botanical Engraving */}
       <g filter="url(#ws-emboss)">
-        {/* Outer fine gold border ring */}
-        <circle
-          cx="120"
-          cy="120"
-          r="66"
-          fill="none"
-          stroke="url(#ws-gold)"
-          strokeWidth="1.8"
-        />
-        {/* Delicate beaded pearl micro-ring */}
-        <circle
-          cx="120"
-          cy="120"
-          r="62.2"
-          fill="none"
-          stroke="url(#ws-gold)"
-          strokeWidth="1.15"
-          strokeDasharray="0.9 4.4"
-          strokeLinecap="round"
-          opacity="0.88"
-        />
-        {/* Inner hairline ring */}
-        <circle
-          cx="120"
-          cy="120"
-          r="58.8"
-          fill="none"
-          stroke="url(#ws-gold)"
-          strokeWidth="0.65"
-          opacity="0.72"
-        />
+        {/* Gold rings live in <SealRing /> so they can rotate on the GPU */}
 
         {/* Delicate symmetrical filigree framing top, bottom, and sides */}
         <g
@@ -580,6 +556,114 @@ function WaxSeal({ size }) {
         </g>
       </g>
     </svg>
+  );
+}
+
+/* Rotating gold ring + petal border (separate layer => compositor-only rotation, no lag) */
+function SealRing({ size }) {
+  const steps = Array.from({ length: 28 }, (_, i) => i * (360 / 28));
+  return (
+    <svg
+      className="env-seal-ring"
+      width={size}
+      height={size}
+      viewBox="0 0 240 240"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="wr-gold" x1="14%" y1="12%" x2="86%" y2="88%">
+          <stop offset="0%" stopColor="#f9edd0" />
+          <stop offset="24%" stopColor="#dfc488" />
+          <stop offset="52%" stopColor="#b48f4d" />
+          <stop offset="78%" stopColor="#e6cf98" />
+          <stop offset="100%" stopColor="#8d6a2e" />
+        </linearGradient>
+      </defs>
+      <g fill="none">
+        <circle cx="120" cy="120" r="66.7" stroke="#2a050c" strokeOpacity="0.55" strokeWidth="3.2" />
+        <circle cx="120" cy="120" r="66" stroke="url(#wr-gold)" strokeWidth="1.8" />
+        <circle cx="120" cy="120" r="57.8" stroke="url(#wr-gold)" strokeWidth="0.8" strokeOpacity="0.8" />
+      </g>
+      {steps.map((a) => (
+        <g key={a} transform={`rotate(${a} 120 120)`}>
+          <path
+            d="M 120 55.5 C 122.3 57.3, 122.3 59.4, 120 61 C 117.7 59.4, 117.7 57.3, 120 55.5 Z"
+            fill="url(#wr-gold)"
+            stroke="#2a050c"
+            strokeOpacity="0.45"
+            strokeWidth="0.45"
+          />
+          <circle cx="120" cy="62.6" r="0.85" transform="rotate(6.43 120 120)" fill="url(#wr-gold)" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* Twinkling gold sparkles drifting around the seal */
+function Sparkles({ cx, cy, size }) {
+  const dots = Array.from({ length: 14 }, (_, i) => {
+    const ang = (i / 14) * Math.PI * 2 + (i % 2) * 0.22;
+    const dist = size * (0.6 + ((i * 37) % 11) / 16);
+    return {
+      id: i,
+      left: cx + Math.cos(ang) * dist,
+      top: cy + Math.sin(ang) * dist,
+      s: 7 + ((i * 5) % 9),
+      delay: ((i * 7) % 14) * 0.26,
+      dur: 2.4 + (i % 4) * 0.5,
+    };
+  });
+  return (
+    <div className="env-sparkles" aria-hidden="true">
+      {dots.map((d) => (
+        <i
+          key={d.id}
+          className="env-spark"
+          style={{
+            left: d.left,
+            top: d.top,
+            width: d.s,
+            height: d.s,
+            animationDelay: `${d.delay}s`,
+            animationDuration: `${d.dur}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* Golden light flash + flying gold shards when the seal breaks */
+function Burst({ cx, cy, size }) {
+  const shards = Array.from({ length: 18 }, (_, i) => {
+    const ang = ((i / 18) * 360 + (i % 2 ? 10 : 0)) * (Math.PI / 180);
+    const dist = size * (1.0 + ((i * 53) % 7) / 7);
+    return {
+      id: i,
+      dx: Math.cos(ang) * dist,
+      dy: Math.sin(ang) * dist,
+      s: 6 + (i % 4) * 2.5,
+      delay: (i % 4) * 0.045,
+    };
+  });
+  return (
+    <div className="env-burst" style={{ left: cx, top: cy }} aria-hidden="true">
+      <span className="env-burst-glow" style={{ width: size * 3.4, height: size * 3.4 }} />
+      {shards.map((d) => (
+        <i
+          key={d.id}
+          className="env-shard"
+          style={{
+            width: d.s,
+            height: d.s,
+            animationDelay: `${d.delay}s`,
+            "--dx": `${d.dx}px`,
+            "--dy": `${d.dy}px`,
+          }}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -1022,6 +1106,10 @@ export default function EnvelopeSplash({
         </svg>
       </div>
 
+      {/* Sparkles + opening burst */}
+      <Sparkles cx={cx} cy={cy} size={sealSize} />
+      <Burst cx={cx} cy={cy} size={sealSize} />
+
       {/* LAYER 4: Realistic Centered Burgundy Wax Seal (breaks & lifts first) */}
       <div
         className="env-seal-wrap"
@@ -1029,7 +1117,16 @@ export default function EnvelopeSplash({
         aria-hidden="true"
       >
         <div className="env-seal-halo" />
-        <WaxSeal size={sealSize} />
+        <div className="env-seal-press">
+          <div
+            className="env-seal-float"
+            style={{ width: sealSize, height: sealSize }}
+          >
+            <WaxSeal size={sealSize} />
+            <SealRing size={sealSize} />
+            <span className="env-seal-glint" />
+          </div>
+        </div>
       </div>
     </div>
   );

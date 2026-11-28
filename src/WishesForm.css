@@ -203,3 +203,27 @@
     width: 100%;
   }
 }
+
+/* ---------- richness ---------- */
+.wishes-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(184, 145, 79, 0.2), transparent 60%),
+    var(--star),
+    #efe4d2;
+}
+
+.wishes-card { background: linear-gradient(180deg, #fffdf8, #f6ead8); }
+
+.wishes-field span,
+.wishes-chip,
+.wishes-again-btn {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.wishes-chip { font-size: 11px; letter-spacing: 1.2px; }
+
+.wishes-success h3 {
+  font-family: "Pinyon Script", cursive;
+  font-size: 44px;
+  font-weight: 400;
+}

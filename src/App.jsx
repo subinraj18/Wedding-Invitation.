@@ -41,9 +41,14 @@ function getTimeLeft() {
   };
 }
 
-function Ornament({ heart = false }) {
+function Ornament({ heart = false, rise }) {
+  const staged = rise !== undefined;
   return (
-    <div className="ornament" aria-hidden="true">
+    <div
+      className={`ornament${staged ? " rise" : ""}`}
+      style={staged ? { "--i": rise } : undefined}
+      aria-hidden="true"
+    >
       <i />
       {heart ? (
         <b>♥</b>
@@ -200,29 +205,48 @@ function App() {
     };
   }, [gone]);
 
+  // Scroll reveal: every block inside a .reveal section fades up from the bottom,
+  // one after another (staggered), only as it enters the screen.
   useEffect(() => {
-    const elements = document.querySelectorAll(".reveal");
-
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      elements.forEach((element) => element.classList.add("visible"));
-      return;
+      return undefined;
     }
+
+    const targets = [];
+    document.querySelectorAll(".reveal").forEach((section) => {
+      Array.from(section.children).forEach((child) => {
+        if (child.matches(".photo-grid, .countdown")) {
+          targets.push(...child.children);
+        } else {
+          targets.push(child);
+        }
+      });
+    });
+
+    targets.forEach((el) => el.classList.add("rv"));
 
     const observer = new IntersectionObserver(
       (entries) => {
+        let n = 0;
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.style.transitionDelay = `${n++ * 120}ms`;
+          entry.target.classList.add("rv-in");
+          observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.15, rootMargin: "0px 0px -6% 0px" }
     );
 
-    elements.forEach((element) => observer.observe(element));
+    targets.forEach((el) => observer.observe(el));
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      targets.forEach((el) => {
+        el.classList.remove("rv", "rv-in");
+        el.style.transitionDelay = "";
+      });
+    };
   }, []);
 
   const dateText = weddingDate.toLocaleDateString("en-IN", {
@@ -255,7 +279,7 @@ function App() {
           dateShort={dateShort}
         />
       )}
-      <Petals />
+      {gone && <Petals />}
 
       {opened && (
         <button
@@ -289,44 +313,44 @@ function App() {
       )}
 
       <header className="hero" id="home">
-        <nav className="nav">
+        <nav className="nav rise" style={{ "--i": 0 }}>
           <a href="#home" className="brand">Swaliha &amp; Asif</a>
           <a href="#details" className="nav-link">The Wedding</a>
         </nav>
 
         <div className="hero-content">
-          <div className="arch">
-            <p className="arabic bismillah" lang="ar">
+          <div className="arch rise" style={{ "--i": 1 }}>
+            <p className="arabic bismillah rise" lang="ar" style={{ "--i": 2 }}>
               بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
             </p>
-            <p className="arabic ayah" lang="ar">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
-            <p className="eyebrow">And we created you in pairs · (Quran 78:8)</p>
+            <p className="arabic ayah rise" lang="ar" style={{ "--i": 3 }}>وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+            <p className="eyebrow rise" style={{ "--i": 4 }}>And we created you in pairs · (Quran 78:8)</p>
 
-            <Ornament />
+            <Ornament rise={5} />
 
-            <p className="small-script">Together with our families</p>
-            <p className="small-script">We joyfully invite you to the wedding of</p>
+            <p className="small-script rise" style={{ "--i": 6 }}>Together with our families</p>
+            <p className="small-script rise" style={{ "--i": 7 }}>We joyfully invite you to the wedding of</p>
 
             <h1>
-              <span className="name-bride">{bride}</span>
-              <span className="ampersand">&amp;</span>
-              <span className="name-groom">{groom}</span>
+              <span className="name-bride rise" style={{ "--i": 8 }}>{bride}</span>
+              <span className="ampersand rise" style={{ "--i": 9 }}>&amp;</span>
+              <span className="name-groom rise" style={{ "--i": 10 }}>{groom}</span>
             </h1>
 
-            <Ornament heart />
+            <Ornament heart rise={11} />
 
-            <p className="hero-date">
+            <p className="hero-date rise" style={{ "--i": 12 }}>
               {weekday} · 03 – 01 – 2027
             </p>
-            <p className="hero-subtitle">{venueName}</p>
+            <p className="hero-subtitle rise" style={{ "--i": 13 }}>{venueName}</p>
 
-            <a href="#countdown" className="primary-button">
+            <a href="#countdown" className="primary-button rise" style={{ "--i": 14 }}>
               Join Our Celebration ↓
             </a>
           </div>
         </div>
 
-        <div className="hero-bottom" lang="ar">
+        <div className="hero-bottom rise" lang="ar" style={{ "--i": 15 }}>
           بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
         </div>
       </header>
@@ -411,7 +435,6 @@ function App() {
           </div>
         </section>
         <WishesForm />
-        <section className="closing section reveal"></section>
         <section className="closing section reveal">
           <p className="arabic dua" lang="ar">
             بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
