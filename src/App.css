@@ -952,7 +952,7 @@ h1 .name-groom { margin-top: 0; }
 /* ---------- Bigger names on phones + softer glow ---------- */
 h1 .name-bride,
 h1 .name-groom {
-  font-size: clamp(28px, 9.3vw, 68px);
+  font-size: clamp(28px, 10.9vw, 68px);
   text-shadow:
     0 1px 0 rgba(61, 12, 27, 0.4),
     0 0 8px rgba(230, 200, 135, 0.18);
