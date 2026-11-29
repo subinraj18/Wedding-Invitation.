@@ -7,10 +7,9 @@ const bride = "Swaliha Sulfi";
 const groom = "Asif Ali";
 
 // Wedding: Sunday, 3 January 2027.
-// Wedding time: 10:30 AM IST. Change it here (and timeText below) if needed.
 // Set timeText = "" to hide the time in the details card.
 const weddingDate = new Date("2027-01-03T10:30:00+05:30");
-const timeText = "10:30 AM";
+const timeText = "11:00am - 12:30pm";
 
 const venueName = "Lalas Convention Centre, Kollam";
 const venueAddress = [
@@ -279,7 +278,7 @@ function App() {
           dateShort={dateShort}
         />
       )}
-      {gone && <Petals />}
+      <Petals />
 
       {opened && (
         <button
