@@ -948,3 +948,18 @@ h1 .name-groom { margin-top: 0; }
 
 /* ---------- Extra space after "...to the wedding of" ---------- */
 .arch .small-script + h1 { margin-top: 26px; }
+
+/* ---------- Bigger names on phones + softer glow ---------- */
+h1 .name-bride,
+h1 .name-groom {
+  font-size: clamp(28px, 9.3vw, 68px);
+  text-shadow:
+    0 1px 0 rgba(61, 12, 27, 0.4),
+    0 0 8px rgba(230, 200, 135, 0.18);
+}
+
+/* Give the names more room on phones by trimming side padding */
+@media (max-width: 600px) {
+  .hero-content { padding-inline: 6px; }
+  .arch { padding-inline: 10px; }
+}
