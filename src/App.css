@@ -918,3 +918,33 @@ h1 .ampersand {
 .role span   { font-size: 15px; }
 .time-unit em { font-size: 13px; }
 .countdown-message span { font-size: 0.85em; }
+
+/* ---------- Names: each full name on a single line ---------- */
+h1 .name-bride,
+h1 .name-groom {
+  white-space: nowrap;
+  font-size: clamp(26px, 8.2vw, 64px);
+  -webkit-text-stroke-width: 1.1px;
+  padding-inline: 0.1em;
+}
+
+h1 .ampersand { font-size: 28px; }
+
+/* ---------- Equal spacing: bride  &  groom ---------- */
+h1 .name-bride,
+h1 .name-groom {
+  line-height: 1.1;
+  padding-block: 0.08em;
+}
+
+h1 .ampersand {
+  line-height: 1;
+  margin-block: 0.25em;   /* same gap above and below the & - tweak this one value */
+}
+
+/* Fine-tune if the script glyphs still look uneven (positive = more room) */
+h1 .name-bride { margin-bottom: 0; }
+h1 .name-groom { margin-top: 0; }
+
+/* ---------- Extra space after "...to the wedding of" ---------- */
+.arch .small-script + h1 { margin-top: 26px; }

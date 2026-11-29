@@ -331,10 +331,11 @@ function App() {
             <p className="blessing rise" style={{ "--i": 6 }}>With the blessings of Almighty Allah</p>
             <p className="small-script rise" style={{ "--i": 7 }}>Together with our families</p>
             <p className="small-script rise" style={{ "--i": 8 }}>We joyfully invite you to the wedding of</p>
-
+<p></p>
             <h1>
               <span className="name-bride rise" style={{ "--i": 9 }}>{bride}</span>
               <span className="ampersand rise" style={{ "--i": 10 }}>&amp;</span>
+              
               <span className="name-groom rise" style={{ "--i": 11 }}>{groom}</span>
             </h1>
 
@@ -359,7 +360,7 @@ function App() {
       <main>
         <section className="intro section reveal">
           <p className="eyebrow">Two hearts, one beautiful journey</p>
-          <h2>We’re getting married!</h2>
+          <h2>We ’re getting married!</h2>
           <p className="arabic dua" lang="ar">
             وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا
             لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
