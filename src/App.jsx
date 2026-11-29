@@ -7,10 +7,10 @@ const bride = "Swaliha Sulfi";
 const groom = "Asif Ali";
 
 // Wedding: Sunday, 3 January 2027.
-// The invitation shows no time, so 11:00 AM IST is a placeholder for the countdown.
-// Change the time here (and timeText below) once you know it. Set timeText = "" to hide it.
-const weddingDate = new Date("2027-01-03T11:00:00+05:30");
-const timeText = "";
+// Wedding time: 10:30 AM IST. Change it here (and timeText below) if needed.
+// Set timeText = "" to hide the time in the details card.
+const weddingDate = new Date("2027-01-03T10:30:00+05:30");
+const timeText = "10:30 AM";
 
 const venueName = "Lalas Convention Centre, Kollam";
 const venueAddress = [
@@ -328,29 +328,30 @@ function App() {
 
             <Ornament rise={5} />
 
-            <p className="small-script rise" style={{ "--i": 6 }}>Together with our families</p>
-            <p className="small-script rise" style={{ "--i": 7 }}>We joyfully invite you to the wedding of</p>
+            <p className="blessing rise" style={{ "--i": 6 }}>With the blessings of Almighty Allah</p>
+            <p className="small-script rise" style={{ "--i": 7 }}>Together with our families</p>
+            <p className="small-script rise" style={{ "--i": 8 }}>We joyfully invite you to the wedding of</p>
 
             <h1>
-              <span className="name-bride rise" style={{ "--i": 8 }}>{bride}</span>
-              <span className="ampersand rise" style={{ "--i": 9 }}>&amp;</span>
-              <span className="name-groom rise" style={{ "--i": 10 }}>{groom}</span>
+              <span className="name-bride rise" style={{ "--i": 9 }}>{bride}</span>
+              <span className="ampersand rise" style={{ "--i": 10 }}>&amp;</span>
+              <span className="name-groom rise" style={{ "--i": 11 }}>{groom}</span>
             </h1>
 
-            <Ornament heart rise={11} />
+            <Ornament heart rise={12} />
 
-            <p className="hero-date rise" style={{ "--i": 12 }}>
+            <p className="hero-date rise" style={{ "--i": 13 }}>
               {weekday} · 03 – 01 – 2027
             </p>
-            <p className="hero-subtitle rise" style={{ "--i": 13 }}>{venueName}</p>
+            <p className="hero-subtitle rise" style={{ "--i": 14 }}>{venueName}</p>
 
-            <a href="#countdown" className="primary-button rise" style={{ "--i": 14 }}>
+            <a href="#countdown" className="primary-button rise" style={{ "--i": 15 }}>
               Join Our Celebration ↓
             </a>
           </div>
         </div>
 
-        <div className="hero-bottom rise" lang="ar" style={{ "--i": 15 }}>
+        <div className="hero-bottom rise" lang="ar" style={{ "--i": 16 }}>
           بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
         </div>
       </header>
@@ -386,7 +387,7 @@ function App() {
           <div className="photo-grid">
             <figure className="photo photo-main">
               <img
-                src="/images/couple.jpg"
+                src="/images/couple.jpeg"
                 alt={`${bride} and ${groom}`}
                 fetchPriority="high"
               />
@@ -394,12 +395,12 @@ function App() {
             </figure>
 
             <figure className="photo">
-              <img src="/images/photo1.jpg" alt="A special memory" loading="lazy" />
+              <img src="/images/photo1.jpeg" alt="A special memory" loading="lazy" />
             </figure>
 
             <figure className="photo">
               <img
-                src="/images/photo2.jpg"
+                src="/images/photo2.jpeg"
                 alt="Another favourite memory"
                 loading="lazy"
               />
@@ -414,7 +415,13 @@ function App() {
           <div className="detail-card">
             <p className="role">Date <span lang="ar">التاريخ</span></p>
             <h3>{weekday}, {dateText}</h3>
-            {timeText && <p>{timeText}</p>}
+
+            {timeText && (
+              <>
+                <p className="role">Time <span lang="ar">الوقت</span></p>
+                <h3>{timeText}</h3>
+              </>
+            )}
 
             <Ornament />
 
