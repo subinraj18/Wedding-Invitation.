@@ -14,8 +14,8 @@ const timeText = "11:00am - 12:30pm";
 const venueName = "Lalas Convention Centre, Kollam";
 const venueAddress = [
   "Lalas Convention Centre,",
-  "Chathannoor Road, Vailamon P.O,",
-  "Kollam, Kerala, 691010",
+  "NH 66 Bypass Rd, Opp: Kollam Medicity Hospital,",
+  "Thattamala, Kollam, Keralam 691020",
 ];
 const mapLink =
   "https://www.google.com/maps/search/?api=1&query=Lalas+Convention+Centre+Kollam";
